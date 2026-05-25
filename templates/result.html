@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Solution</title>
+
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Step by Step Solution</h1>
+
+    {% for step in result.steps %}
+
+        <div class="step-box">
+
+            <h3>{{ step.title }}</h3>
+
+            <p>
+                $$ {{ step.latex }} $$
+            </p>
+
+        </div>
+
+    {% endfor %}
+
+    <div class="answer-box">
+
+        <h2>Final Answer</h2>
+
+        <h1>x = {{ result.answer }} cm</h1>
+
+    </div>
+
+</div>
+
+</body>
+</html>
