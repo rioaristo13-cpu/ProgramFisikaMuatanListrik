@@ -1014,14 +1014,12 @@
           let Q2 = parseFloat(q2Input.value);
           let Q3 = parseFloat(q3Input.value);
           let d = parseFloat(distInput.value);
+          // Use defaults only for calculation — do NOT write back to the DOM
           if (isNaN(Q1)) Q1 = 4;
           if (isNaN(Q2)) Q2 = 6;
           if (isNaN(Q3)) Q3 = 9;
           if (isNaN(d) || d <= 0) d = 10;
-          q1Input.value = Q1;
-          q2Input.value = Q2;
-          q3Input.value = Q3;
-          distInput.value = d;
+
           const absQ1 = Math.abs(Q1);
           const absQ3 = Math.abs(Q3);
           let X = null;
@@ -1260,16 +1258,13 @@
           let Q3 = parseFloat(q3Input.value);
           let r1_cm = parseFloat(r1Input.value);
           let r2_cm = parseFloat(r2Input.value);
+          // Use defaults only for calculation — do NOT write back to the DOM
           if (isNaN(Q1)) Q1 = 5;
           if (isNaN(Q2)) Q2 = 8;
           if (isNaN(Q3)) Q3 = 6;
           if (isNaN(r1_cm) || r1_cm <= 0) r1_cm = 3;
           if (isNaN(r2_cm) || r2_cm <= 0) r2_cm = 3;
-          q1Input.value = Q1;
-          q2Input.value = Q2;
-          q3Input.value = Q3;
-          r1Input.value = r1_cm;
-          r2Input.value = r2_cm;
+
           const r1_m = r1_cm / 100;
           const r2_m = r2_cm / 100;
           const Q1_C = Q1 * 1e-6;
