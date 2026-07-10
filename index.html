@@ -1,0 +1,2026 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contoh Soal · Hukum Coulomb</title>
+    <!-- MathJax 3 (LaTeX rendering) global -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"
+      id="MathJax-script"
+      async
+    ></script>
+    <style>
+      /* ===== GAYA DASAR ===== */
+      * {
+        box-sizing: border-box;
+        font-family: system-ui, "Segoe UI", "Roboto", "Open Sans", sans-serif;
+      }
+      body {
+        background: #f1f5f9;
+        margin: 0;
+        padding: 24px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .main-title {
+        max-width: 950px;
+        width: 100%;
+        text-align: center;
+        margin-bottom: 1.5rem;
+      }
+      .main-title h1 {
+        font-size: 2.2rem;
+        margin: 0;
+        color: #0f172a;
+      }
+      .section-number {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #1e3a8a;
+        margin: 0.5rem 0 0.2rem;
+      }
+
+      /* ===== SECTION 1 ===== */
+      .section1 .card {
+        max-width: 950px;
+        width: 100%;
+        background: white;
+        border-radius: 2rem;
+        box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.15);
+        overflow: hidden;
+        margin-bottom: 2rem;
+      }
+      .section1 .header {
+        background: linear-gradient(135deg, #0f172a, #1e293b);
+        padding: 1.5rem 2rem;
+        color: white;
+      }
+      .section1 .header h1 {
+        margin: 0 0 0.25rem;
+        font-weight: 600;
+        font-size: 1.7rem;
+      }
+      .section1 .header p {
+        margin: 0;
+        opacity: 0.85;
+      }
+      .section1 .content {
+        padding: 2rem;
+      }
+      .section1 .controls {
+        background: #f8fafc;
+        border-radius: 1.5rem;
+        padding: 1.2rem 1.8rem;
+        margin-bottom: 2rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        justify-content: flex-start;
+        align-items: flex-end;
+        border: 1px solid #e2e8f0;
+      }
+      .section1 .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        min-width: 110px;
+      }
+      .section1 .input-group label {
+        font-weight: 600;
+        color: #0f172a;
+        font-size: 0.85rem;
+      }
+      .section1 .input-group input {
+        background: white;
+        border: 1px solid #cbd5e1;
+        border-radius: 1rem;
+        padding: 0.6rem 1rem;
+        font-size: 1rem;
+        width: 140px;
+        transition: 0.2s;
+      }
+      .section1 .jarak-group input {
+        width: 100%;
+      }
+      .section1 .result-box {
+        background: #eef2ff;
+        border-left: 6px solid #2563eb;
+        padding: 1rem 1.5rem;
+        border-radius: 1.2rem;
+        margin: 1.5rem 0;
+      }
+      .section1 .result-value {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: #075985;
+        font-family: monospace;
+      }
+      .section1 .warning {
+        background: #fffbeb;
+        border-left: 6px solid #eab308;
+        padding: 0.8rem 1.2rem;
+        border-radius: 1rem;
+        margin-top: 1rem;
+        font-size: 0.85rem;
+        color: #92400e;
+      }
+      .section1 .derivation {
+        background: white;
+        border-radius: 1.2rem;
+        border: 1px solid #e2e8f0;
+        padding: 1.2rem 1.8rem;
+        margin-top: 1.8rem;
+      }
+      .section1 .derivation h3 {
+        font-weight: 700;
+        margin-top: 0;
+        color: #0f172a;
+        border-left: 4px solid #3b82f6;
+        padding-left: 12px;
+      }
+      .section1 canvas {
+        display: block;
+        margin: 1.5rem auto 0.5rem;
+        background: #fefce8;
+        border-radius: 1rem;
+        width: 100%;
+        height: auto;
+        border: 1px solid #ddd;
+      }
+
+      /* ===== SECTION 2 ===== */
+      .section2 .card {
+        max-width: 950px;
+        width: 100%;
+        background: white;
+        border-radius: 2rem;
+        box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.15);
+        overflow: hidden;
+        margin-bottom: 2rem;
+      }
+      .section2 .header {
+        background: linear-gradient(135deg, #0f172a, #1e293b);
+        padding: 1.5rem 2rem;
+        color: white;
+      }
+      .section2 .header h1 {
+        margin: 0 0 0.25rem;
+        font-weight: 600;
+        font-size: 1.7rem;
+      }
+      .section2 .header p {
+        margin: 0;
+        opacity: 0.85;
+      }
+      .section2 .content {
+        padding: 2rem;
+      }
+      .section2 .controls {
+        background: #f8fafc;
+        border-radius: 1.5rem;
+        padding: 1.2rem 1.8rem;
+        margin-bottom: 2rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        justify-content: flex-start;
+        align-items: flex-end;
+        border: 1px solid #e2e8f0;
+      }
+      .section2 .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        min-width: 110px;
+      }
+      .section2 .input-group label {
+        font-weight: 600;
+        color: #0f172a;
+        font-size: 0.85rem;
+      }
+      .section2 .input-group input {
+        background: white;
+        border: 1px solid #cbd5e1;
+        border-radius: 1rem;
+        padding: 0.6rem 1rem;
+        font-size: 1rem;
+        width: 140px;
+        transition: 0.2s;
+      }
+      .section2 .result-box {
+        background: #eef2ff;
+        border-left: 6px solid #2563eb;
+        padding: 1rem 1.5rem;
+        border-radius: 1.2rem;
+        margin: 1.5rem 0;
+      }
+      .section2 .result-value {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: #075985;
+        font-family: monospace;
+      }
+      .section2 .derivation {
+        background: white;
+        border-radius: 1.2rem;
+        border: 1px solid #e2e8f0;
+        padding: 1.2rem 1.8rem;
+        margin-top: 1.8rem;
+      }
+      .section2 .derivation h3 {
+        font-weight: 700;
+        margin-top: 0;
+        color: #0f172a;
+        border-left: 4px solid #3b82f6;
+        padding-left: 12px;
+      }
+      .section2 canvas {
+        display: block;
+        margin: 1.5rem auto 0.5rem;
+        background: #fefce8;
+        border-radius: 1rem;
+        width: 100%;
+        max-width: 500px;
+        height: auto;
+        border: 1px solid #ddd;
+      }
+      .section2 .note {
+        font-size: 0.8rem;
+        color: #475569;
+        margin-top: 1rem;
+        text-align: center;
+      }
+
+      /* ===== SECTION 3 ===== */
+      .section3 .main-container {
+        max-width: 1200px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.96);
+        border-radius: 2rem;
+        box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+        margin-bottom: 2rem;
+      }
+      .section3 .header {
+        background: #0f2b3d;
+        padding: 1.2rem 2rem;
+        color: white;
+      }
+      .section3 .header h1 {
+        margin: 0;
+        font-size: 1.7rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .section3 .header p {
+        margin: 0.4rem 0 0;
+        opacity: 0.8;
+        font-size: 0.9rem;
+      }
+      .section3 .content {
+        padding: 1.8rem 2rem 1.5rem;
+      }
+      .section3 .input-panel {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        background: #f8fafd;
+        border-radius: 1.5rem;
+        padding: 1.2rem 1.8rem;
+        margin-bottom: 1.8rem;
+        border: 1px solid #dee9f2;
+      }
+      .section3 .input-field {
+        flex: 1;
+        min-width: 150px;
+      }
+      .section3 .input-field label {
+        font-weight: 700;
+        color: #134b6b;
+        margin-bottom: 0.3rem;
+        display: block;
+        font-size: 0.9rem;
+      }
+      .section3 .input-field input {
+        width: 100%;
+        padding: 0.65rem 0.8rem;
+        font-size: 1rem;
+        border: 1px solid #caddf0;
+        border-radius: 1rem;
+        background: white;
+        font-weight: 500;
+        transition: 0.2s;
+      }
+      .section3 .canvas-wrapper {
+        background: #ffffff;
+        border-radius: 1.5rem;
+        padding: 1rem;
+        margin: 1rem 0 1.5rem;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.03);
+        border: 1px solid #e2edf7;
+      }
+      .section3 canvas {
+        display: block;
+        width: 100%;
+        height: auto;
+        background: #fefef9;
+        border-radius: 1rem;
+        margin: 0 auto;
+      }
+      .section3 .result-area {
+        background: #eef3fc;
+        border-radius: 1.5rem;
+        padding: 1rem 1.8rem;
+        margin: 1rem 0 1.5rem;
+        border-left: 6px solid #2c7da0;
+      }
+      .section3 .result-text {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #0a4c6e;
+      }
+      .section3 .result-detail {
+        font-family: monospace;
+        background: #ffffffcc;
+        padding: 0.5rem 1rem;
+        border-radius: 1rem;
+        margin-top: 0.5rem;
+      }
+      .section3 .step-box {
+        background: #ffffff;
+        border-radius: 1.5rem;
+        padding: 0.5rem 1.8rem 1.8rem;
+        border: 1px solid #e4edf5;
+        margin-top: 0.8rem;
+      }
+      .section3 .step-title {
+        font-weight: 800;
+        font-size: 1.2rem;
+        color: #1f5e83;
+        border-left: 5px solid #3b82f6;
+        padding-left: 15px;
+        margin: 1rem 0;
+      }
+      .section3 .equation {
+        overflow-x: auto;
+        padding: 0.6rem 0;
+        margin: 0.8rem 0;
+        text-align: center;
+      }
+
+      /* ===== SECTION 4 ===== */
+      .section4 .container {
+        max-width: 1400px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.96);
+        border-radius: 2rem;
+        box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+        margin-bottom: 2rem;
+      }
+      .section4 .header {
+        background: #0b2b44;
+        color: white;
+        padding: 1.2rem 2rem;
+        text-align: center;
+      }
+      .section4 .header h1 {
+        margin: 0;
+        font-size: 1.8rem;
+      }
+      .section4 .two-columns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        padding: 2rem;
+      }
+      .section4 .input-panel {
+        flex: 1.2;
+        min-width: 280px;
+        background: white;
+        border-radius: 1.5rem;
+        padding: 1.2rem 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        border: 1px solid #e2edf2;
+      }
+      .section4 .result-panel {
+        flex: 2;
+        min-width: 340px;
+        background: white;
+        border-radius: 1.5rem;
+        padding: 1.2rem 1.8rem;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        border: 1px solid #e2edf2;
+      }
+      .section4 .section-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 3px solid #0b2b44;
+        display: inline-block;
+      }
+      .section4 .charge-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 1.2rem;
+      }
+      .section4 .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        margin-bottom: 0.8rem;
+      }
+      .section4 .input-group label {
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: #2c4e6e;
+      }
+      .section4 .input-group input {
+        padding: 0.7rem 0.9rem;
+        border: 1px solid #cbdbe0;
+        border-radius: 1rem;
+        font-size: 1rem;
+      }
+      .section4 .input-group input:focus {
+        outline: none;
+        border-color: #0b2b44;
+        box-shadow: 0 0 0 3px rgba(11, 43, 68, 0.2);
+      }
+      .section4 .btn-group {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.5rem;
+      }
+      .section4 button {
+        background: #0b2b44;
+        border: none;
+        color: white;
+        padding: 0.7rem 1.4rem;
+        border-radius: 2rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+        width: 100%;
+        font-size: 1.05rem;
+      }
+      .section4 button:hover {
+        background: #1c4e72;
+        transform: translateY(-1px);
+      }
+      .section4 .step {
+        margin-bottom: 1.2rem;
+        line-height: 1.5;
+        overflow-x: auto;
+        padding: 1rem;
+        background: #fefefe;
+        border-radius: 1rem;
+        border: 1px solid #eef2f7;
+      }
+      .section4 .final-result {
+        font-size: 1.1rem;
+        background: #e0edf5;
+        padding: 1.2rem;
+        border-radius: 1rem;
+        font-weight: bold;
+        text-align: center;
+        color: #0b2b44;
+        border: 2px dashed #0b2b44;
+        margin-top: 1.5rem;
+      }
+      .section4 .formula {
+        background: #eef3fa;
+        padding: 0.5rem 1rem;
+        border-radius: 1rem;
+        margin: 0.5rem 0;
+      }
+
+      /* ===== SECTION 5 ===== */
+      .section5 .container {
+        max-width: 1400px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.96);
+        border-radius: 2rem;
+        box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+        margin-bottom: 2rem;
+      }
+      .section5 .header {
+        background: #0b2b44;
+        color: white;
+        padding: 1.2rem 2rem;
+        text-align: center;
+      }
+      .section5 .header h1 {
+        margin: 0;
+        font-size: 1.8rem;
+      }
+      .section5 .canvas-container {
+        text-align: center;
+        padding: 1.5rem 1rem 0.5rem;
+        background: #fafbfc;
+        margin: 0 2rem 1.5rem;
+        border-radius: 1.5rem;
+        border: 1px solid #e2edf2;
+      }
+      .section5 .canvas-container h2 {
+        margin: 0 0 0.8rem;
+        font-size: 1.3rem;
+        color: #0b2b44;
+      }
+      .section5 canvas {
+        max-width: 100%;
+        height: auto;
+        background: white;
+        border-radius: 1rem;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+      }
+      .section5 .two-columns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        padding: 2rem;
+      }
+      .section5 .input-panel {
+        flex: 1.2;
+        min-width: 280px;
+        background: white;
+        border-radius: 1.5rem;
+        padding: 1.2rem 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        border: 1px solid #e2edf2;
+      }
+      .section5 .result-panel {
+        flex: 2;
+        min-width: 340px;
+        background: white;
+        border-radius: 1.5rem;
+        padding: 1.2rem 1.8rem;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        border: 1px solid #e2edf2;
+      }
+      .section5 .section-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 3px solid #0b2b44;
+        display: inline-block;
+      }
+      .section5 .charge-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 1.2rem;
+      }
+      .section5 .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        margin-bottom: 0.8rem;
+      }
+      .section5 .input-group label {
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: #2c4e6e;
+      }
+      .section5 .input-group input {
+        padding: 0.7rem 0.9rem;
+        border: 1px solid #cbdbe0;
+        border-radius: 1rem;
+        font-size: 1rem;
+      }
+      .section5 .input-group input:focus {
+        outline: none;
+        border-color: #0b2b44;
+        box-shadow: 0 0 0 3px rgba(11, 43, 68, 0.2);
+      }
+      .section5 .btn-group {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.5rem;
+      }
+      .section5 button {
+        background: #0b2b44;
+        border: none;
+        color: white;
+        padding: 0.7rem 1.4rem;
+        border-radius: 2rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+        width: 100%;
+        font-size: 1.05rem;
+      }
+      .section5 button:hover {
+        background: #1c4e72;
+        transform: translateY(-1px);
+      }
+      .section5 .step {
+        margin-bottom: 1.2rem;
+        line-height: 1.5;
+        overflow-x: auto;
+        padding: 1rem;
+        background: #fefefe;
+        border-radius: 1rem;
+        border: 1px solid #eef2f7;
+      }
+      .section5 .final-result {
+        font-size: 1.1rem;
+        background: #e0edf5;
+        padding: 1.2rem;
+        border-radius: 1rem;
+        font-weight: bold;
+        text-align: center;
+        color: #0b2b44;
+        border: 2px dashed #0b2b44;
+        margin-top: 1.5rem;
+      }
+      .section5 .formula {
+        background: #eef3fa;
+        padding: 0.5rem 1rem;
+        border-radius: 1rem;
+        margin: 0.5rem 0;
+      }
+      footer {
+        text-align: center;
+        padding: 1rem;
+        font-size: 0.75rem;
+        color: #4e6b82;
+        background: #f0f4f9;
+        border-top: 1px solid #d9e2ec;
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main-title">
+      <h1>Contoh Soal Hukum Coulomb</h1>
+    </div>
+
+    <!-- ==================== SECTION 1 ==================== -->
+    <div class="section1">
+      <div class="section-number">No. 1</div>
+      <div class="card">
+        <div class="header">
+          <h1>Gaya Listrik = 0 pada Muatan Q₂</h1>
+          <p>Tiga buah muatan berposisi Q₁ Q₂ Q₃</p>
+        </div>
+        <div class="content">
+          <div class="controls">
+            <div class="input-group">
+              <label>\( Q_1 \) (μC)</label
+              ><input type="number" id="s1_q1" value="4" step="0.5" />
+            </div>
+            <div class="input-group">
+              <label>\( Q_2 \) (μC)</label
+              ><input type="number" id="s1_q2" value="6" step="0.5" />
+            </div>
+            <div class="input-group">
+              <label>\( Q_3 \) (μC)</label
+              ><input type="number" id="s1_q3" value="9" step="0.5" />
+            </div>
+            <div class="input-group jarak-group">
+              <label>\( d\) (cm)</label
+              ><input
+                type="number"
+                id="s1_distance"
+                value="10"
+                step="0.5"
+                min="0.5"
+              />
+            </div>
+          </div>
+          <div class="result-box">
+            <h3>
+              Letak titik agar \( \vec{F}_{\text{net}} \) pada \( Q_2 \) = 0
+            </h3>
+            <div>
+              Jarak dari \( Q_1 \) ke \( Q_2 \) :
+              <span class="result-value" id="s1_resultX">--</span> cm
+            </div>
+            <div
+              id="s1_validityMessage"
+              class="warning"
+              style="display: none"
+            ></div>
+            <div
+              id="s1_signNote"
+              style="font-size: 0.85rem; margin-top: 10px"
+            ></div>
+          </div>
+          <canvas
+            id="s1_chargeCanvas"
+            width="700"
+            height="100"
+            style="
+              width: 100%;
+              max-width: 700px;
+              margin: 0 auto;
+              display: block;
+            "
+          ></canvas>
+          <div class="derivation">
+            <h3>Penyelesaian (Hukum Coulomb)</h3>
+            <div id="s1_stepByStep" class="step-latex"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 2 ==================== -->
+    <div class="section2">
+      <div class="section-number">No. 2</div>
+      <div class="card">
+        <div class="header">
+          <h1>Gaya Coulomb pada Muatan Q₂</h1>
+        </div>
+        <div class="content">
+          <div class="controls">
+            <div class="input-group">
+              <label>\( Q_1 \) (μC)</label
+              ><input type="number" id="s2_q1" value="5" step="0.5" />
+            </div>
+            <div class="input-group">
+              <label>\( Q_2 \) (μC)</label
+              ><input type="number" id="s2_q2" value="8" step="0.5" />
+            </div>
+            <div class="input-group">
+              <label>\( Q_3 \) (μC)</label
+              ><input type="number" id="s2_q3" value="6" step="0.5" />
+            </div>
+            <div class="input-group">
+              <label
+                >\( r_1 \) (cm) <br />
+                <span style="font-weight: normal">(Q₂ ke Q₁)</span></label
+              >
+              <input type="number" id="s2_r1" value="3" step="0.5" min="0.1" />
+            </div>
+            <div class="input-group">
+              <label
+                >\( r_2 \) (cm) <br />
+                <span style="font-weight: normal">(Q₃ ke Q₁)</span></label
+              >
+              <input type="number" id="s2_r2" value="3" step="0.5" min="0.1" />
+            </div>
+          </div>
+          <div class="result-box">
+            <h3>Resultan Gaya Coulomb pada \( Q_2 \)</h3>
+            <div>
+              \( F_{\text{total}} = \sqrt{F_{12}^2 + F_{13}^2} = \)
+              <span class="result-value" id="s2_resultF">--</span> N
+            </div>
+            <div
+              id="s2_detailNote"
+              style="font-size: 0.85rem; margin-top: 10px"
+            ></div>
+          </div>
+          <canvas
+            id="s2_chargeCanvas"
+            width="500"
+            height="250"
+            style="
+              width: 100%;
+              max-width: 500px;
+              margin: 0 auto;
+              display: block;
+            "
+          ></canvas>
+          <div class="derivation">
+            <h3>Penyelesaian (Hukum Coulomb)</h3>
+            <div id="s2_stepByStep" class="step-latex"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 3 ==================== -->
+    <div class="section3">
+      <div class="section-number">No. 3</div>
+      <div class="main-container">
+        <div class="header">
+          <h1>Titik Medan Listrik Nol · Dua Muatan Titik</h1>
+          <p>
+            Muatan sejenis → titik nol di ANTARA | Muatan berlawanan → titik nol
+            di LUAR (sisi muatan lebih kecil)
+          </p>
+        </div>
+        <div class="content">
+          <div class="input-panel">
+            <div class="input-field">
+              <label>\( Q_1 \) <span style="font-size: 0.7rem">μC</span></label>
+              <input type="number" id="s3_q1" value="4" step="0.5" />
+            </div>
+            <div class="input-field">
+              <label>\( Q_2 \) <span style="font-size: 0.7rem">μC</span></label>
+              <input type="number" id="s3_q2" value="9" step="0.5" />
+            </div>
+            <div class="input-field">
+              <label
+                >Jarak \( d \) <span style="font-size: 0.7rem">cm</span></label
+              >
+              <input type="number" id="s3_distance" value="10" step="0.5" />
+            </div>
+          </div>
+          <div class="canvas-wrapper">
+            <canvas
+              id="s3_chargeCanvas"
+              width="800"
+              height="220"
+              style="
+                width: 100%;
+                height: auto;
+                background: #fffcf0;
+                border-radius: 16px;
+              "
+            ></canvas>
+          </div>
+          <div class="result-area">
+            <div class="result-text" id="s3_mainResult">Menghitung...</div>
+            <div class="result-detail" id="s3_subResult"></div>
+          </div>
+          <div class="step-box">
+            <div class="step-title">Langkah Penyelesaian</div>
+            <div id="s3_mathSteps"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 4 ==================== -->
+    <div class="section4">
+      <div class="section-number">No. 4</div>
+      <div class="container">
+        <div class="header">
+          <h1>Kalkulator Gaya Coulomb 3D</h1>
+          <p>
+            Hitung gaya listrik antara dua muatan titik | Vektor posisi, jarak,
+            dan gaya Coulomb
+          </p>
+        </div>
+        <div class="two-columns">
+          <div class="input-panel">
+            <div class="section-title">Input Muatan & Posisi</div>
+            <div class="charge-grid">
+              <div class="input-group">
+                <label>Muatan \( Q_1 \) (μC)</label>
+                <input type="number" id="s4_q1" value="20" step="any" />
+                <div style="font-size: 0.7rem; color: #5a6e7c">
+                  mikroCoulomb (×10⁻⁶ C)
+                </div>
+              </div>
+              <p></p>
+              <div class="input-group">
+                <label>Muatan \( Q_2 \) (μC)</label>
+                <input type="number" id="s4_q2" value="-300" step="any" />
+                <div style="font-size: 0.7rem; color: #5a6e7c">
+                  mikroCoulomb (×10⁻⁶ C)
+                </div>
+              </div>
+            </div>
+            <div style="margin: 1rem 0 0.5rem; font-weight: 600">
+              Posisi \( Q_1 \) (meter)
+            </div>
+            <div class="charge-grid">
+              <div class="input-group">
+                <label>x₁ (m)</label
+                ><input type="number" id="s4_x1" value="0" step="any" />
+              </div>
+              <p></p>
+              <div class="input-group">
+                <label>y₁ (m)</label
+                ><input type="number" id="s4_y1" value="1" step="any" />
+              </div>
+              <p></p>
+              <div class="input-group">
+                <label>z₁ (m)</label
+                ><input type="number" id="s4_z1" value="2" step="any" />
+              </div>
+            </div>
+            <div style="margin: 1rem 0 0.5rem; font-weight: 600">
+              Posisi \( Q_2 \) (meter)
+            </div>
+            <div class="charge-grid">
+              <div class="input-group">
+                <label>x₂ (m)</label
+                ><input type="number" id="s4_x2" value="2" step="any" />
+              </div>
+              <p></p>
+              <div class="input-group">
+                <label>y₂ (m)</label
+                ><input type="number" id="s4_y2" value="0" step="any" />
+              </div>
+              <p></p>
+              <div class="input-group">
+                <label>z₂ (m)</label
+                ><input type="number" id="s4_z2" value="0" step="any" />
+              </div>
+            </div>
+            <div class="btn-group">
+              <button id="s4_calcBtn">Hitung Gaya Coulomb</button>
+            </div>
+            <div class="formula">
+              <strong>Konstanta Coulomb</strong> \( k = 9 \times 10^9 \
+              \text{N·m}^2/\text{C}^2 \)<br />
+              \[ \vec{F}_{12} = k \frac{Q_1 Q_2}{r^2} \ \hat{r}_{21}, \quad
+              \hat{r}_{21} = \frac{\vec{R}_{21}}{|\vec{R}_{21}|} \]
+            </div>
+          </div>
+          <div class="result-panel">
+            <div class="section-title">Proses Perhitungan & Hasil</div>
+            <div id="s4_calculationSteps">
+              <div class="step">
+                Masukkan data lalu tekan <strong>Hitung</strong> untuk melihat
+                penyelesaian lengkap.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 5 ==================== -->
+    <div class="section5">
+      <div class="section-number">No. 5</div>
+      <div class="container">
+        <div class="header">
+          <h1>Kalkulator Gaya Netto pada Muatan \( Q_2 \)</h1>
+        </div>
+        <div class="canvas-container">
+          <h2>Ilustrasi Sistem Muatan</h2>
+          <canvas id="s5_chargeCanvas" width="450" height="450"></canvas>
+        </div>
+        <div class="two-columns">
+          <div class="input-panel">
+            <div class="section-title">Parameter Muatan</div>
+            <div class="charge-grid">
+              <div class="input-group">
+                <label>Koefisien \( q_1 \)</label>
+                <input type="number" id="s5_n1" value="1" step="0.1" />
+              </div>
+              <p></p>
+              <div class="input-group">
+                <label>Koefisien \( q_2 \)</label>
+                <input type="number" id="s5_n2" value="-2" step="0.1" />
+              </div>
+              <p></p>
+              <div class="input-group">
+                <label>Koefisien \( q_3 \)</label>
+                <input type="number" id="s5_n3" value="-3" step="0.1" />
+              </div>
+              <p></p>
+              <div class="input-group">
+                <label>Koefisien \( q_4 \)</label>
+                <input type="number" id="s5_n4" value="-4" step="0.1" />
+              </div>
+            </div>
+            <div class="btn-group">
+              <button onclick="s5_calculate()">Hitung Gaya Netto</button>
+            </div>
+          </div>
+          <div class="result-panel">
+            <div class="section-title">Penyelesaian Langkah demi Langkah</div>
+            <div id="s5_solution-output">
+              <p>Memuat kalkulasi awal...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>© Hukum Coulomb · \( F = k \frac{|Q_1 Q_2|}{r^2} \)</footer>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script>
+      // ===== SECTION 1 =====
+      (function () {
+        const q1Input = document.getElementById("s1_q1");
+        const q2Input = document.getElementById("s1_q2");
+        const q3Input = document.getElementById("s1_q3");
+        const distInput = document.getElementById("s1_distance");
+        const resultXSpan = document.getElementById("s1_resultX");
+        const validityDiv = document.getElementById("s1_validityMessage");
+        const signNoteDiv = document.getElementById("s1_signNote");
+        const stepContainer = document.getElementById("s1_stepByStep");
+        const canvas = document.getElementById("s1_chargeCanvas");
+
+        function updateAll() {
+          let Q1 = parseFloat(q1Input.value);
+          let Q2 = parseFloat(q2Input.value);
+          let Q3 = parseFloat(q3Input.value);
+          let d = parseFloat(distInput.value);
+          if (isNaN(Q1)) Q1 = 4;
+          if (isNaN(Q2)) Q2 = 6;
+          if (isNaN(Q3)) Q3 = 9;
+          if (isNaN(d) || d <= 0) d = 10;
+          q1Input.value = Q1;
+          q2Input.value = Q2;
+          q3Input.value = Q3;
+          distInput.value = d;
+          const absQ1 = Math.abs(Q1);
+          const absQ3 = Math.abs(Q3);
+          let X = null;
+          let warningMsg = "";
+          let signStatus = "";
+          if (absQ1 === 0 && absQ3 === 0) {
+            X = d / 2;
+            warningMsg =
+              "Q₁ dan Q₃ keduanya nol ⇒ gaya pada Q₂ selalu nol (tidak unik). Posisi ditampilkan sebagai titik tengah.";
+          } else if (absQ1 === 0) {
+            X = d;
+            warningMsg =
+              "Q₁ = 0 ⇒ tidak ada gaya dari Q₁, gaya total nol hanya jika Q₂ di Q₃ (X = d).";
+          } else if (absQ3 === 0) {
+            X = 0;
+            warningMsg = "Q₃ = 0 ⇒ gaya total nol hanya jika Q₂ di Q₁ (X = 0).";
+          } else {
+            const sqrt1 = Math.sqrt(absQ1);
+            const sqrt3 = Math.sqrt(absQ3);
+            X = (d * sqrt1) / (sqrt1 + sqrt3);
+            if (isNaN(X)) X = 0;
+            X = Math.min(Math.max(X, 0), d);
+          }
+          const Xfixed = X.toFixed(2);
+          resultXSpan.innerText = Xfixed;
+          const productSign = Q1 * Q3;
+          if (productSign > 0 && absQ1 > 0 && absQ3 > 0) {
+            signStatus =
+              "Q₁ dan Q₃ sejenis → titik antara menghasilkan gaya berlawanan arah, resultan nol tercapai.";
+          } else if (productSign < 0 && absQ1 > 0 && absQ3 > 0) {
+            signStatus =
+              "Q₁ dan Q₃ berlawanan tanda → titik antara tidak menghasilkan resultan nol (gaya searah). Posisi dihitung hanya berdasarkan magnitudo.";
+          } else {
+            signStatus = "Salah satu muatan nol, perhatikan kondisi khusus.";
+          }
+          if (warningMsg) {
+            validityDiv.style.display = "block";
+            validityDiv.innerHTML = warningMsg;
+          } else if (productSign < 0 && absQ1 > 0 && absQ3 > 0) {
+            validityDiv.style.display = "block";
+            validityDiv.innerHTML =
+              "Perhatian: Karena muatan berbeda tanda, gaya total tidak mungkin nol di antara keduanya. Nilai X hanya untuk referensi magnitudo.";
+          } else {
+            validityDiv.style.display = "none";
+          }
+          signNoteDiv.innerHTML = signStatus;
+          generateDerivationSteps(Q1, Q2, Q3, d, X, absQ1, absQ3, productSign);
+          drawCanvas(d, X, Q1, Q3);
+          if (window.MathJax)
+            MathJax.typesetPromise([stepContainer]).catch(console.log);
+        }
+
+        function generateDerivationSteps(
+          Q1,
+          Q2,
+          Q3,
+          d,
+          X,
+          absQ1,
+          absQ3,
+          productSign,
+        ) {
+          const q1v = Q1.toFixed(2);
+          const q2v = Q2.toFixed(2);
+          const q3v = Q3.toFixed(2);
+          const dv = d.toFixed(2);
+          const Xv = X.toFixed(2);
+          const sqrt1 = Math.sqrt(absQ1).toFixed(2);
+          const sqrt3 = Math.sqrt(absQ3).toFixed(2);
+          const sumSqrt = (Math.sqrt(absQ1) + Math.sqrt(absQ3)).toFixed(2);
+          let html = `
+                <div style="margin-bottom:1rem;"><strong>Diketahui:</strong> 
+                \\( Q_1 = ${q1v} \\, \\mu\\text{C} \\), \\( Q_2 = ${q2v} \\, \\mu\\text{C} \\), \\( Q_3 = ${q3v} \\, \\mu\\text{C} \\), 
+                jarak \\( Q_1 \\) dan \\( Q_3 \\) = \\( d = ${dv} \\, \\text{cm} \\).</div>
+                <div><strong>Syarat setimbang (resultan gaya pada \\( Q_2 \\) nol):</strong>
+                \\[ \\Sigma F = 0 \\quad\\Rightarrow\\quad F_{21} = F_{23} \\]
+                \\[ \\frac{k\\; |Q_2 Q_1|}{X^2} = \\frac{k\\; |Q_2 Q_3|}{(d - X)^2} \\]
+                \\( k \\) dan \\( |Q_2| \\) saling meniadakan:
+                \\[ \\frac{|Q_1|}{X^2} = \\frac{|Q_3|}{(d-X)^2} \\]</div>
+                <div><strong>Substitusi nilai mutlak:</strong> 
+                \\( |Q_1| = ${absQ1.toFixed(2)} \\), \\( |Q_3| = ${absQ3.toFixed(2)} \\)
+                \\[ \\frac{${absQ1.toFixed(2)}}{X^2} = \\frac{${absQ3.toFixed(2)}}{(${dv} - X)^2} \\]</div>
+                <div><strong>Menarik akar kedua ruas (karena jarak > 0):</strong>
+                \\[ \\frac{\\sqrt{|Q_1|}}{X} = \\frac{\\sqrt{|Q_3|}}{d - X} \\]
+                \\[ \\sqrt{${absQ1.toFixed(2)}} = ${sqrt1}, \\quad \\sqrt{${absQ3.toFixed(2)}} = ${sqrt3} \\]
+                \\[ \\frac{${sqrt1}}{X} = \\frac{${sqrt3}}{${dv} - X} \\]</div>
+                <div><strong>Menyelesaikan persamaan:</strong>
+                \\[ ${sqrt1} \\cdot (${dv} - X) = ${sqrt3} \\cdot X \\]
+                \\[ ${sqrt1} \\cdot ${dv} - ${sqrt1}X = ${sqrt3}X \\]
+                \\[ ${sqrt1} \\cdot ${dv} = X \\left( ${sqrt1} + ${sqrt3} \\right) \\]
+                \\[ X = \\frac{ ${sqrt1} \\times ${dv} }{ ${sqrt1} + ${sqrt3} } \\]</div>
+                <div style="background:#f0f9ff; padding:0.6rem; border-radius:12px;">
+                <strong>Hasil perhitungan numerik:</strong>
+                \\[ X = \\frac{${sqrt1} \\times ${dv}}{${sumSqrt}} = ${Xv} \\, \\text{cm} \\]
+                <br>Jadi, letak \\( Q_2 \\) agar gaya listriknya nol adalah pada jarak <strong>\\( X = ${Xv} \\) cm</strong> dari muatan \\( Q_1 \\).
+                </div>
+            `;
+          if (productSign < 0 && Math.abs(Q1 * Q3) > 1e-9) {
+            html += `<div class="warning" style="margin-top:12px;">Karena $Q_1$ dan $Q_3$ berlawanan tanda, gaya pada $Q_2$ di antara keduanya searah, sehingga resultan tidak mungkin nol. Posisi di atas hanya memenuhi kesamaan magnitudo, bukan resultan vektor.</div>`;
+          }
+          stepContainer.innerHTML = html;
+        }
+
+        function drawCanvas(d, X, Q1, Q3) {
+          const canvasElem = canvas;
+          const containerWidth = canvasElem.parentElement.clientWidth;
+          const w = Math.min(containerWidth > 300 ? containerWidth : 600, 700);
+          canvasElem.width = w;
+          canvasElem.height = 110;
+          const ctx = canvasElem.getContext("2d");
+          const width = canvasElem.width;
+          const h = 110;
+          ctx.clearRect(0, 0, width, h);
+          const leftMargin = 50;
+          const rightMargin = 50;
+          const startX = leftMargin;
+          const endX = width - rightMargin;
+          const lineY = h / 2;
+          let dVal = d;
+          if (dVal <= 0) dVal = 10;
+          const scale = (endX - startX) / dVal;
+          const x1 = startX;
+          const x3 = endX;
+          let x2 = startX + X * scale;
+          x2 = Math.min(Math.max(x2, startX), endX);
+          ctx.beginPath();
+          ctx.moveTo(startX - 5, lineY);
+          ctx.lineTo(endX + 8, lineY);
+          ctx.strokeStyle = "#64748b";
+          ctx.stroke();
+          ctx.fillStyle = "#334155";
+          ctx.beginPath();
+          ctx.moveTo(endX + 5, lineY - 3);
+          ctx.lineTo(endX + 12, lineY);
+          ctx.lineTo(endX + 5, lineY + 3);
+          ctx.fill();
+          ctx.fillStyle = "#1e40af";
+          ctx.beginPath();
+          ctx.arc(x1, lineY, 12, 0, 2 * Math.PI);
+          ctx.fill();
+          ctx.fillStyle = "white";
+          ctx.font = 'bold 14px "Segoe UI"';
+          ctx.fillText("Q₁", x1 - 5, lineY + 4);
+          ctx.fillStyle = "#b91c1c";
+          ctx.beginPath();
+          ctx.arc(x3, lineY, 12, 0, 2 * Math.PI);
+          ctx.fill();
+          ctx.fillStyle = "white";
+          ctx.fillText("Q₃", x3 - 5, lineY + 4);
+          ctx.fillStyle = "#2e7d32";
+          ctx.beginPath();
+          ctx.arc(x2, lineY, 10, 0, 2 * Math.PI);
+          ctx.fill();
+          ctx.fillStyle = "white";
+          ctx.font = 'bold 12px "Segoe UI"';
+          ctx.fillText("Q₂", x2 - 5, lineY + 4);
+          ctx.fillStyle = "#14532d";
+          ctx.font = "10px monospace";
+          ctx.fillText(`X = ${X.toFixed(2)} cm`, x2 - 25, lineY - 18);
+          ctx.fillStyle = "#334155";
+          ctx.font = "italic 10px sans-serif";
+          ctx.fillText(
+            `${d.toFixed(1)} cm`,
+            (startX + endX) / 2 - 20,
+            lineY + 25,
+          );
+          ctx.setLineDash([5, 6]);
+          ctx.beginPath();
+          ctx.moveTo(x1, lineY);
+          ctx.lineTo(x2, lineY);
+          ctx.strokeStyle = "#22c55e";
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(x2, lineY);
+          ctx.lineTo(x3, lineY);
+          ctx.strokeStyle = "#f97316";
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = "#22c55e";
+          ctx.font = "9px sans-serif";
+          ctx.fillText(`${X.toFixed(2)} cm`, (x1 + x2) / 2 - 15, lineY - 8);
+          ctx.fillStyle = "#f97316";
+          ctx.fillText(
+            `${(d - X).toFixed(2)} cm`,
+            (x2 + x3) / 2 - 15,
+            lineY - 8,
+          );
+        }
+
+        [q1Input, q2Input, q3Input, distInput].forEach((inp) =>
+          inp.addEventListener("input", updateAll),
+        );
+        window.addEventListener("resize", () => updateAll());
+        updateAll();
+      })();
+    </script>
+
+    <script>
+      // ===== SECTION 2 =====
+      (function () {
+        const q1Input = document.getElementById("s2_q1");
+        const q2Input = document.getElementById("s2_q2");
+        const q3Input = document.getElementById("s2_q3");
+        const r1Input = document.getElementById("s2_r1");
+        const r2Input = document.getElementById("s2_r2");
+        const resultFSpan = document.getElementById("s2_resultF");
+        const detailNoteDiv = document.getElementById("s2_detailNote");
+        const stepContainer = document.getElementById("s2_stepByStep");
+        const canvas = document.getElementById("s2_chargeCanvas");
+        const k = 9e9;
+
+        function toLatexScientific(value, decimalPlaces = 2) {
+          if (value === 0) return "0";
+          const absVal = Math.abs(value);
+          let exponent = Math.floor(Math.log10(absVal));
+          let coefficient = absVal / Math.pow(10, exponent);
+          coefficient = parseFloat(coefficient.toFixed(decimalPlaces));
+          if (coefficient >= 10) {
+            coefficient /= 10;
+            exponent += 1;
+            coefficient = parseFloat(coefficient.toFixed(decimalPlaces));
+          }
+          const sign = value < 0 ? "-" : "";
+          const coeffStr = coefficient.toFixed(decimalPlaces);
+          if (exponent === 0) return `${sign}${coeffStr}`;
+          return `${sign}${coeffStr} \\times 10^{${exponent}}`;
+        }
+
+        function formatNumber(value, decimals = 2) {
+          return value.toFixed(decimals);
+        }
+
+        function updateAll() {
+          let Q1 = parseFloat(q1Input.value);
+          let Q2 = parseFloat(q2Input.value);
+          let Q3 = parseFloat(q3Input.value);
+          let r1_cm = parseFloat(r1Input.value);
+          let r2_cm = parseFloat(r2Input.value);
+          if (isNaN(Q1)) Q1 = 5;
+          if (isNaN(Q2)) Q2 = 8;
+          if (isNaN(Q3)) Q3 = 6;
+          if (isNaN(r1_cm) || r1_cm <= 0) r1_cm = 3;
+          if (isNaN(r2_cm) || r2_cm <= 0) r2_cm = 3;
+          q1Input.value = Q1;
+          q2Input.value = Q2;
+          q3Input.value = Q3;
+          r1Input.value = r1_cm;
+          r2Input.value = r2_cm;
+          const r1_m = r1_cm / 100;
+          const r2_m = r2_cm / 100;
+          const Q1_C = Q1 * 1e-6;
+          const Q2_C = Q2 * 1e-6;
+          const Q3_C = Q3 * 1e-6;
+          const F12 = (k * Math.abs(Q1_C * Q2_C)) / (r1_m * r1_m);
+          const F13 = (k * Math.abs(Q1_C * Q3_C)) / (r2_m * r2_m);
+          const F_resultan = Math.sqrt(F12 * F12 + F13 * F13);
+          resultFSpan.innerText = F_resultan.toFixed(2);
+          const sign12 = Q1 * Q2;
+          const sign13 = Q1 * Q3;
+          let directionNote = "";
+          if (sign12 > 0 && sign13 > 0) {
+            directionNote =
+              "Kedua gaya tolak-menolak, sehingga arahnya saling tegak lurus (menjauhi Q₁ dan Q₃).";
+          } else if (sign12 < 0 && sign13 < 0) {
+            directionNote =
+              "Kedua gaya tarik-menarik, sehingga arahnya menuju Q₁ dan Q₃, tetap tegak lurus.";
+          } else {
+            directionNote =
+              "Satu gaya tarik, satu gaya tolak, namun karena sudut 90°, resultan tetap dihitung dengan Pythagoras.";
+          }
+          detailNoteDiv.innerHTML = directionNote;
+          generateDerivationSteps(
+            Q1,
+            Q2,
+            Q3,
+            r1_cm,
+            r2_cm,
+            Q1_C,
+            Q2_C,
+            Q3_C,
+            r1_m,
+            r2_m,
+            F12,
+            F13,
+            F_resultan,
+          );
+          drawCanvas(r1_cm, r2_cm, Q1, Q2, Q3);
+          if (window.MathJax)
+            MathJax.typesetPromise([stepContainer]).catch(console.log);
+        }
+
+        function generateDerivationSteps(
+          Q1,
+          Q2,
+          Q3,
+          r1_cm,
+          r2_cm,
+          Q1_C,
+          Q2_C,
+          Q3_C,
+          r1_m,
+          r2_m,
+          F12,
+          F13,
+          F_resultan,
+        ) {
+          const q1u = formatNumber(Q1, 2);
+          const q2u = formatNumber(Q2, 2);
+          const q3u = formatNumber(Q3, 2);
+          const r1_cm_fixed = formatNumber(r1_cm, 2);
+          const r2_cm_fixed = formatNumber(r2_cm, 2);
+          const Q1C_latex = toLatexScientific(Q1_C, 2);
+          const Q2C_latex = toLatexScientific(Q2_C, 2);
+          const Q3C_latex = toLatexScientific(Q3_C, 2);
+          const r1m_latex = toLatexScientific(r1_m, 2);
+          const r2m_latex = toLatexScientific(r2_m, 2);
+          const F12_fixed = formatNumber(F12, 2);
+          const F13_fixed = formatNumber(F13, 2);
+          const Fres_fixed = formatNumber(F_resultan, 2);
+          let html = `
+                <div style="margin-bottom:1rem;"><strong>Diketahui:</strong>
+                <div>\\( Q_1 = ${q1u} \\, \\mu\\text{C} = ${Q1C_latex} \\, \\text{C} \\)</div>
+                <div>\\( Q_2 = ${q2u} \\, \\mu\\text{C} = ${Q2C_latex} \\, \\text{C} \\)</div>
+                <div>\\( Q_3 = ${q3u} \\, \\mu\\text{C} = ${Q3C_latex} \\, \\text{C} \\)</div>
+                <div>\\( r_1 = ${r1_cm_fixed} \\, \\text{cm} = ${r1m_latex} \\, \\text{m} \\)</div>
+                <div>\\( r_2 = ${r2_cm_fixed} \\, \\text{cm} = ${r2m_latex} \\, \\text{m} \\)</div></div>
+                <div><strong>Gaya Coulomb antara dua muatan:</strong>
+                \\[ F = k \\frac{|Q_a Q_b|}{r^2}, \\quad k = 9 \\times 10^9 \\, \\text{N·m}^2/\\text{C}^2 \\]</div>
+                <div><strong>Gaya \\( F_{12} \\) :</strong>
+                \\[ F_{12} = k \\frac{|Q_1 Q_2|}{r_1^2} = (9\\times10^9) \\frac{${Q1C_latex} \\times ${Q2C_latex}}{(${r1m_latex})^2} \\]
+                \\[ F_{12} = ${F12_fixed} \\, \\text{N} \\]</div>
+                <div><strong>Gaya \\( F_{13} \\) :</strong>
+                \\[ F_{13} = k \\frac{|Q_1 Q_3|}{r_2^2} = (9\\times10^9) \\frac{${Q1C_latex} \\times ${Q3C_latex}}{(${r2m_latex})^2} \\]
+                \\[ F_{13} = ${F13_fixed} \\, \\text{N} \\]</div>
+                <div><strong>Karena \\( F_{12} \\) dan \\( F_{13} \\) saling tegak lurus, resultan gaya:</strong>
+                \\[ F_{\\text{total}} = \\sqrt{F_{12}^2 + F_{13}^2} = \\sqrt{(${F12_fixed})^2 + (${F13_fixed})^2} \\]
+                \\[ F_{\\text{total}} = ${Fres_fixed} \\, \\text{N} \\]</div>
+            `;
+          stepContainer.innerHTML = html;
+        }
+
+        function drawCanvas(r1_cm, r2_cm, Q1, Q2, Q3) {
+          const canvasElem = canvas;
+          const containerWidth = canvasElem.parentElement.clientWidth;
+          let w = Math.min(containerWidth, 500);
+          canvasElem.width = w;
+          canvasElem.height = 250;
+          const ctx = canvasElem.getContext("2d");
+          const width = canvasElem.width;
+          const height = canvasElem.height;
+          ctx.clearRect(0, 0, width, height);
+          ctx.fillStyle = "#e5e5e5";
+          ctx.fillRect(0, 0, width, height);
+          const originX = 180;
+          const originY = 160;
+          const scale = 22;
+          const x1 = originX;
+          const y1 = originY;
+          const x2 = x1;
+          const y2 = y1 - r1_cm * scale;
+          const x3 = x1 + r2_cm * scale;
+          const y3 = y1;
+          ctx.setLineDash([3, 3]);
+          ctx.strokeStyle = "#3b82f6";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2 + 18);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(x2 - 5, y2 + 25);
+          ctx.lineTo(x2, y2 + 18);
+          ctx.lineTo(x2 + 5, y2 + 25);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x3 - 18, y3);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(x3 - 25, y3 - 5);
+          ctx.lineTo(x3 - 18, y3);
+          ctx.lineTo(x3 - 25, y3 + 5);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          function drawCharge(x, y, color, label) {
+            ctx.beginPath();
+            ctx.arc(x, y, 18, 0, Math.PI * 2);
+            ctx.fillStyle = color;
+            ctx.fill();
+            ctx.fillStyle = "white";
+            ctx.font = 'bold 18px "Times New Roman", "Segoe UI Symbol", serif';
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(label, x, y);
+            ctx.textAlign = "left";
+            ctx.textBaseline = "alphabetic";
+          }
+          drawCharge(x2, y2, "#3b82f6", "Q₂");
+          drawCharge(x1, y1, "#3b82f6", "Q₁");
+          drawCharge(x3, y3, "#3b82f6", "Q₃");
+          ctx.fillStyle = "black";
+          ctx.font = '16px "Times New Roman", serif';
+          ctx.fillText(`r₁ = ${r1_cm.toFixed(0)} cm`, x1 - 120, (y1 + y2) / 2);
+          ctx.fillText(
+            `r₂ = ${r2_cm.toFixed(0)} cm`,
+            (x1 + x3) / 2 - 20,
+            y1 + 48,
+          );
+          ctx.font = '18px "Times New Roman", serif';
+          ctx.fillStyle = "black";
+          ctx.fillText("F₁₂", x1 + 7, (y1 + y2 + 12) / 2 - 5);
+          ctx.fillText("F₁₃", (x1 + x3 - 15) / 2 + 5, y1 - 9);
+        }
+
+        [q1Input, q2Input, q3Input, r1Input, r2Input].forEach((inp) =>
+          inp.addEventListener("input", updateAll),
+        );
+        window.addEventListener("resize", () => updateAll());
+        updateAll();
+      })();
+    </script>
+
+    <script>
+      // ===== SECTION 3 =====
+      (function () {
+        const q1Input = document.getElementById("s3_q1");
+        const q2Input = document.getElementById("s3_q2");
+        const distInput = document.getElementById("s3_distance");
+        const canvas = document.getElementById("s3_chargeCanvas");
+        const ctx = canvas.getContext("2d");
+
+        function drawChargesAndPoint(Q1, Q2, d_cm, zeroInfo) {
+          const w = canvas.width,
+            h = canvas.height;
+          ctx.clearRect(0, 0, w, h);
+          if (
+            !isFinite(Q1) ||
+            !isFinite(Q2) ||
+            d_cm <= 0 ||
+            Q1 === 0 ||
+            Q2 === 0
+          ) {
+            ctx.fillStyle = "#aaa";
+            ctx.font = "14px 'Segoe UI'";
+            ctx.fillText("Masukkan muatan ≠ 0 dan jarak > 0", 50, h / 2);
+            return;
+          }
+          let xMinCm = -2,
+            xMaxCm = d_cm + 2;
+          let zeroXcm = null;
+          if (
+            zeroInfo &&
+            zeroInfo.exists &&
+            zeroInfo.xFromQ1_cm !== undefined
+          ) {
+            zeroXcm = zeroInfo.xFromQ1_cm;
+            if (zeroInfo.side === "left")
+              xMinCm = Math.min(xMinCm, zeroXcm - 2);
+            if (zeroInfo.side === "right")
+              xMaxCm = Math.max(xMaxCm, zeroXcm + 2);
+            if (zeroInfo.side === "between") {
+              xMinCm = Math.min(xMinCm, zeroXcm - 1.5);
+              xMaxCm = Math.max(xMaxCm, zeroXcm + 1.5);
+            }
+            xMinCm = Math.min(xMinCm, -3);
+            xMaxCm = Math.max(xMaxCm, d_cm + 3);
+          } else {
+            xMinCm = -3;
+            xMaxCm = d_cm + 3;
+          }
+          const leftPad = 70,
+            rightPad = 70;
+          const graphW = w - leftPad - rightPad;
+          if (graphW <= 0) return;
+          function cmToPx(xCm) {
+            return leftPad + ((xCm - xMinCm) / (xMaxCm - xMinCm)) * graphW;
+          }
+          const yCenter = h / 2,
+            radius = 18;
+          ctx.beginPath();
+          ctx.moveTo(leftPad - 5, yCenter);
+          ctx.lineTo(w - rightPad + 8, yCenter);
+          ctx.strokeStyle = "#8ba0bc";
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.fillStyle = "#6c86a3";
+          ctx.beginPath();
+          ctx.moveTo(w - rightPad + 8, yCenter);
+          ctx.lineTo(w - rightPad + 2, yCenter - 4);
+          ctx.lineTo(w - rightPad + 2, yCenter + 4);
+          ctx.fill();
+          const x1_px = cmToPx(0),
+            x2_px = cmToPx(d_cm);
+          ctx.font = "12px monospace";
+          ctx.fillStyle = "#2c5a7a";
+          ctx.fillText(`${d_cm} cm`, (x1_px + x2_px) / 2 - 15, yCenter - 12);
+          ctx.beginPath();
+          ctx.moveTo(x1_px, yCenter - 6);
+          ctx.lineTo(x2_px, yCenter - 6);
+          ctx.strokeStyle = "#a0b9d0";
+          ctx.setLineDash([5, 6]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          function drawCharge(x, y, sign, label, val) {
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, 2 * Math.PI);
+            ctx.fillStyle = sign > 0 ? "#3b82f6" : "#e34234";
+            ctx.fill();
+            ctx.fillStyle = "white";
+            ctx.font = "bold 14px 'Segoe UI'";
+            ctx.fillText(label, x - 7, y + 5);
+          }
+          drawCharge(x1_px, yCenter, Math.sign(Q1), "Q₁", Q1);
+          drawCharge(x2_px, yCenter, Math.sign(Q2), "Q₂", Q2);
+          if (
+            zeroInfo &&
+            zeroInfo.exists &&
+            zeroXcm !== null &&
+            isFinite(zeroXcm)
+          ) {
+            const zeroPx = cmToPx(zeroXcm);
+            ctx.beginPath();
+            ctx.arc(zeroPx, yCenter, 10, 0, 2 * Math.PI);
+            ctx.fillStyle = "#2e7d64";
+            ctx.shadowBlur = 4;
+            ctx.fill();
+            ctx.fillStyle = "white";
+            ctx.font = "bold 10px 'Segoe UI'";
+            ctx.fillText("E=0", zeroPx - 9, yCenter + 4);
+            ctx.shadowBlur = 0;
+            ctx.beginPath();
+            ctx.moveTo(zeroPx, yCenter + 12);
+            ctx.lineTo(zeroPx, yCenter + 22);
+            ctx.lineTo(zeroPx - 4, yCenter + 18);
+            ctx.fillStyle = "#1e5a4a";
+            ctx.fill();
+          }
+        }
+
+        function update() {
+          let Q1 = parseFloat(q1Input.value);
+          let Q2 = parseFloat(q2Input.value);
+          let d = parseFloat(distInput.value);
+          if (isNaN(Q1) || isNaN(Q2) || isNaN(d)) {
+            document.getElementById("s3_mainResult").innerHTML =
+              "Masukkan nilai numerik.";
+            document.getElementById("s3_subResult").innerHTML = "";
+            document.getElementById("s3_mathSteps").innerHTML =
+              "<p>Input tidak lengkap.</p>";
+            drawChargesAndPoint(1, 1, 10, { exists: false });
+            return;
+          }
+          if (d <= 0) {
+            document.getElementById("s3_mainResult").innerHTML =
+              "Jarak harus > 0 cm.";
+            document.getElementById("s3_subResult").innerHTML = "";
+            document.getElementById("s3_mathSteps").innerHTML =
+              "<p>Jarak tidak valid.</p>";
+            drawChargesAndPoint(Q1, Q2, d, { exists: false });
+            return;
+          }
+          if (Q1 === 0 || Q2 === 0) {
+            document.getElementById("s3_mainResult").innerHTML =
+              "Muatan tidak boleh nol.";
+            document.getElementById("s3_subResult").innerHTML = "";
+            document.getElementById("s3_mathSteps").innerHTML =
+              "<p>Masukkan muatan ≠ 0 μC.</p>";
+            drawChargesAndPoint(Q1, Q2, d, { exists: false });
+            return;
+          }
+          let abs1 = Math.abs(Q1),
+            abs2 = Math.abs(Q2);
+          let sign1 = Math.sign(Q1),
+            sign2 = Math.sign(Q2);
+          let sameSign = sign1 === sign2;
+          let zeroInfo = { exists: false };
+          let mainMsg = "",
+            subMsg = "",
+            stepsHtml = "";
+          if (sameSign) {
+            if (abs1 === abs2) {
+              let X = d / 2;
+              zeroInfo = { exists: true, xFromQ1_cm: X, side: "between" };
+              mainMsg = "Titik medan nol di tengah (muatan sejenis sama besar)";
+              subMsg = `Titik nol berada tepat di tengah, jarak dari Q₁ = ${X.toFixed(2)} cm, dari Q₂ = ${X.toFixed(2)} cm.`;
+              stepsHtml = `
+                        <div class="equation">\\[ \\frac{|Q_1|}{x^2} = \\frac{|Q_2|}{(d-x)^2} \\]</div>
+                        <p>Karena |Q₁| = |Q₂| dan muatan sejenis, maka x = d/2 = ${d / 2} cm.</p>
+                        <div class="equation">\\[ \\boxed{x = ${X.toFixed(2)} \\text{ cm dari Q₁}} \\]</div>
+                    `;
+            } else {
+              let sqrt1 = Math.sqrt(abs1),
+                sqrt2 = Math.sqrt(abs2);
+              let X = (d * sqrt1) / (sqrt1 + sqrt2);
+              if (isFinite(X) && X > 0 && X < d) {
+                zeroInfo = { exists: true, xFromQ1_cm: X, side: "between" };
+                mainMsg = "Titik medan nol ditemukan (muatan sejenis)";
+                subMsg = `Titik nol berada di antara Q₁ dan Q₂, berjarak ${X.toFixed(2)} cm dari Q₁ dan ${(d - X).toFixed(2)} cm dari Q₂.`;
+                stepsHtml = `
+                            <div class="equation">\\[ \\frac{k|Q_1|}{x^2} = \\frac{k|Q_2|}{(d-x)^2} \\]</div>
+                            <div class="equation">\\[ \\frac{|Q_1|}{x^2} = \\frac{|Q_2|}{(d-x)^2} \\]</div>
+                            <p>Kedua ruas ditarik akar (nilai positif):</p>
+                            <div class="equation">\\[ \\frac{\\sqrt{|Q_1|}}{x} = \\frac{\\sqrt{|Q_2|}}{d-x} \\]</div>
+                            <div class="equation">\\[ \\sqrt{${abs1}} (d-x) = \\sqrt{${abs2}} \\, x \\]</div>
+                            <div class="equation">\\[ ${sqrt1.toFixed(2)} (${d} - x) = ${sqrt2.toFixed(2)} x \\]</div>
+                            <div class="equation">\\[ ${sqrt1.toFixed(2)} d = x \\left( ${sqrt1.toFixed(2)} + ${sqrt2.toFixed(2)} \\right) \\]</div>
+                            <div class="equation">\\[ x = d \\cdot \\frac{\\sqrt{|Q_1|}}{\\sqrt{|Q_1|}+\\sqrt{|Q_2|}} = ${d} \\cdot \\frac{${sqrt1.toFixed(2)}}{${(sqrt1 + sqrt2).toFixed(2)}} = ${X.toFixed(2)} \\ \\text{cm} \\]</div>
+                            <div class="equation">\\[ \\boxed{\\text{Jarak dari Q₁ = } ${X.toFixed(2)} \\text{ cm, dari Q₂ = } ${(d - X).toFixed(2)} \\text{ cm}} \\]</div>
+                        `;
+              } else {
+                mainMsg = "Tidak ditemukan titik nol berhingga";
+                subMsg = "Periksa nilai muatan.";
+                stepsHtml = "<p>Tidak ada solusi valid.</p>";
+                zeroInfo = { exists: false };
+              }
+            }
+          } else {
+            if (abs1 === abs2) {
+              mainMsg = "Muatan berlawanan dengan besar SAMA";
+              subMsg =
+                "Tidak ada titik berhingga dengan resultan medan nol. Medan di setiap titik tidak pernah nol.";
+              stepsHtml =
+                "<p>Untuk muatan berlawanan sama besar, resultan medan tidak pernah nol pada jarak berhingga.</p>";
+              zeroInfo = { exists: false };
+            } else {
+              let sqrt1 = Math.sqrt(abs1),
+                sqrt2 = Math.sqrt(abs2);
+              let X, side, xFromQ1;
+              if (abs1 < abs2) {
+                X = (d * sqrt1) / (sqrt2 - sqrt1);
+                if (isFinite(X) && X > 0) {
+                  xFromQ1 = -X;
+                  side = "left";
+                  zeroInfo = { exists: true, xFromQ1_cm: xFromQ1, side: side };
+                  mainMsg = "Titik medan nol (muatan berlawanan)";
+                  subMsg = `Titik nol berada di SEBELAH KIRI Q₁, berjarak ${X.toFixed(2)} cm dari Q₁. Jarak ke Q₂ = ${(X + d).toFixed(2)} cm.`;
+                  stepsHtml = `
+                                <div class="equation">\\[ \\frac{k|Q_1|}{x^2} = \\frac{k|Q_2|}{(x+d)^2} \\]</div>
+                                <div class="equation">\\[ \\frac{\\sqrt{|Q_1|}}{x} = \\frac{\\sqrt{|Q_2|}}{x+d} \\]</div>
+                                <div class="equation">\\[ \\sqrt{${abs1}} (x+d) = \\sqrt{${abs2}} \\, x \\]</div>
+                                <div class="equation">\\[ ${sqrt1.toFixed(2)} (x+${d}) = ${sqrt2.toFixed(2)} x \\]</div>
+                                <div class="equation">\\[ ${(sqrt1 * d).toFixed(2)} = (${sqrt2.toFixed(2)} - ${sqrt1.toFixed(2)}) x \\]</div>
+                                <div class="equation">\\[ x = \\frac{${(sqrt1 * d).toFixed(2)}}{${(sqrt2 - sqrt1).toFixed(2)}} = ${X.toFixed(2)} \\ \\text{cm di kiri Q₁} \\]</div>
+                            `;
+                } else {
+                  mainMsg = "Tidak ditemukan titik nol berhingga";
+                  subMsg = "Periksa nilai muatan.";
+                  stepsHtml = "<p>Tidak ada solusi valid.</p>";
+                  zeroInfo = { exists: false };
+                }
+              } else {
+                X = (d * sqrt2) / (sqrt1 - sqrt2);
+                if (isFinite(X) && X > 0) {
+                  xFromQ1 = d + X;
+                  side = "right";
+                  zeroInfo = { exists: true, xFromQ1_cm: xFromQ1, side: side };
+                  mainMsg = "Titik medan nol (muatan berlawanan)";
+                  subMsg = `Titik nol berada di SEBELAH KANAN Q₂, berjarak ${X.toFixed(2)} cm dari Q₂. Jarak ke Q₁ = ${(X + d).toFixed(2)} cm.`;
+                  stepsHtml = `
+                                <div class="equation">\\[ \\frac{k|Q_2|}{x^2} = \\frac{k|Q_1|}{(x+d)^2} \\]</div>
+                                <div class="equation">\\[ \\frac{\\sqrt{|Q_2|}}{x} = \\frac{\\sqrt{|Q_1|}}{x+d} \\]</div>
+                                <div class="equation">\\[ \\sqrt{${abs2}} (x+${d}) = \\sqrt{${abs1}} x \\]</div>
+                                <div class="equation">\\[ ${(sqrt2 * d).toFixed(2)} = (${sqrt1.toFixed(2)} - ${sqrt2.toFixed(2)}) x \\]</div>
+                                <div class="equation">\\[ x = \\frac{${(sqrt2 * d).toFixed(2)}}{${(sqrt1 - sqrt2).toFixed(2)}} = ${X.toFixed(2)} \\ \\text{cm di kanan Q₂} \\]</div>
+                            `;
+                } else {
+                  mainMsg = "Tidak ditemukan titik nol berhingga";
+                  subMsg = "Periksa nilai muatan.";
+                  stepsHtml = "<p>Tidak ada solusi valid.</p>";
+                  zeroInfo = { exists: false };
+                }
+              }
+            }
+          }
+          document.getElementById("s3_mainResult").innerHTML = mainMsg;
+          document.getElementById("s3_subResult").innerHTML = subMsg;
+          document.getElementById("s3_mathSteps").innerHTML = stepsHtml;
+          drawChargesAndPoint(Q1, Q2, d, zeroInfo);
+          if (window.MathJax) MathJax.typesetPromise();
+        }
+
+        function resizeCanvas() {
+          const container = canvas.parentElement;
+          let w = container.clientWidth - 20;
+          if (w > 800) w = 800;
+          canvas.width = w;
+          canvas.height = 200;
+          update();
+        }
+        window.addEventListener("resize", resizeCanvas);
+        q1Input.addEventListener("input", update);
+        q2Input.addEventListener("input", update);
+        distInput.addEventListener("input", update);
+        resizeCanvas();
+      })();
+    </script>
+
+    <script>
+      // ===== SECTION 4 =====
+      (function () {
+        const K = 9e9;
+        const K_str = "9 \\times 10^{9}";
+
+        function microToCoulomb(val) {
+          return parseFloat(val) * 1e-6;
+        }
+
+        function fmt(v) {
+          if (Math.abs(v) < 1e-9 && v !== 0) return "0";
+          let rounded = Math.round(v);
+          if (Math.abs(v - rounded) < 1e-8) return rounded.toString();
+          for (let den = 2; den <= 8; den++) {
+            let num = Math.round(v * den);
+            if (Math.abs(v - num / den) < 1e-8) {
+              if (num === 0) return "0";
+              let sign = num < 0 ? "-" : "";
+              let absNum = Math.abs(num);
+              if (absNum === den) return `${sign}1`;
+              if (absNum === 1) return `${sign}\\frac{1}{${den}}`;
+              return `${sign}\\frac{${absNum}}{${den}}`;
+            }
+          }
+          return parseFloat(v.toFixed(6)).toString();
+        }
+
+        function toScientificLatex(value, digits = 5) {
+          if (value === 0) return "0";
+          let exponent = Math.floor(Math.log10(Math.abs(value)));
+          let mantissa = value / Math.pow(10, exponent);
+          let mantStr = mantissa.toFixed(digits);
+          return `${mantStr} \\times 10^{${exponent}}`;
+        }
+
+        function vecStr(ax, ay, az, withParentheses = true) {
+          let parts = [];
+          if (ax !== 0) {
+            let val = withParentheses ? `(${fmt(ax)})` : fmt(ax);
+            parts.push(`${val}\\mathbf{a}_x`);
+          }
+          if (ay !== 0) {
+            let sign = ay > 0 && parts.length ? "+" : "";
+            let val = withParentheses ? `(${fmt(Math.abs(ay))})` : fmt(ay);
+            if (!withParentheses && ay < 0) val = `-${fmt(-ay)}`;
+            parts.push(`${sign}${val}\\mathbf{a}_y`);
+          }
+          if (az !== 0) {
+            let sign = az > 0 && parts.length ? "+" : "";
+            let val = withParentheses ? `(${fmt(Math.abs(az))})` : fmt(az);
+            if (!withParentheses && az < 0) val = `-${fmt(-az)}`;
+            parts.push(`${sign}${val}\\mathbf{a}_z`);
+          }
+          if (parts.length === 0) return "0";
+          return parts.join("").replace(/\+-/g, "-");
+        }
+
+        function compute() {
+          let Q1u = parseFloat(document.getElementById("s4_q1").value);
+          let Q2u = parseFloat(document.getElementById("s4_q2").value);
+          let x1 = parseFloat(document.getElementById("s4_x1").value);
+          let y1 = parseFloat(document.getElementById("s4_y1").value);
+          let z1 = parseFloat(document.getElementById("s4_z1").value);
+          let x2 = parseFloat(document.getElementById("s4_x2").value);
+          let y2 = parseFloat(document.getElementById("s4_y2").value);
+          let z2 = parseFloat(document.getElementById("s4_z2").value);
+          if (
+            isNaN(Q1u) ||
+            isNaN(Q2u) ||
+            isNaN(x1) ||
+            isNaN(y1) ||
+            isNaN(z1) ||
+            isNaN(x2) ||
+            isNaN(y2) ||
+            isNaN(z2)
+          ) {
+            document.getElementById("s4_calculationSteps").innerHTML =
+              `<div class="step" style="color:#b91c1c;">Semua input harus diisi angka!</div>`;
+            return;
+          }
+          let Q1 = microToCoulomb(Q1u);
+          let Q2 = microToCoulomb(Q2u);
+          let Rx = x1 - x2;
+          let Ry = y1 - y2;
+          let Rz = z1 - z2;
+          let r = Math.hypot(Rx, Ry, Rz);
+          if (r === 0) {
+            document.getElementById("s4_calculationSteps").innerHTML =
+              `<div class="step" style="color:#b91c1c;">Muatan berada pada posisi yang sama (r=0), gaya tak terdefinisi!</div>`;
+            return;
+          }
+          let ux = Rx / r;
+          let uy = Ry / r;
+          let uz = Rz / r;
+          let F_scalar = (K * Q1 * Q2) / (r * r);
+          let Fx = F_scalar * ux;
+          let Fy = F_scalar * uy;
+          let Fz = F_scalar * uz;
+          let mag = Math.abs(F_scalar);
+          let product = Q1 * Q2;
+          let interaksi =
+            product < 0
+              ? "Tarik-menarik (muatan berlawanan tanda)"
+              : product > 0
+                ? "Tolak-menolak (muatan sejenis)"
+                : "Gaya nol";
+          let r_fmt = fmt(r);
+          let Q1c_str = toScientificLatex(Q1, 2);
+          let Q2c_str = toScientificLatex(Q2, 2);
+          let Fs_fmt = fmt(F_scalar);
+          let mag_fmt = fmt(mag);
+          let Rx_fmt = fmt(Rx);
+          let Ry_fmt = fmt(Ry);
+          let Rz_fmt = fmt(Rz);
+          let Rx2 = fmt(Rx * Rx);
+          let Ry2 = fmt(Ry * Ry);
+          let Rz2 = fmt(Rz * Rz);
+          let vecR_general =
+            "\\vec{R}_{21} = (x_1 - x_2)\\mathbf{a}_x + (y_1 - y_2)\\mathbf{a}_y + (z_1 - z_2)\\mathbf{a}_z";
+          let vecR_subst = `\\vec{R}_{21} = (${x1} - ${x2})\\mathbf{a}_x + (${y1} - ${y2})\\mathbf{a}_y + (${z1} - ${z2})\\mathbf{a}_z`;
+          let vecR_simple = `\\vec{R}_{21} = ${vecStr(Rx, Ry, Rz, true)} \\ \\text{m}`;
+          let unitNum = vecStr(Rx, Ry, Rz, true);
+          let unitVec = vecStr(ux, uy, uz, false);
+          let unitDiv = `\\frac{${unitNum}}{${r_fmt}}`;
+          let forceVec = vecStr(Fx, Fy, Fz, false);
+          let Fx_abs = fmt(Fx);
+          let Fy_abs = fmt(Fy);
+          let Fz_abs = fmt(Fz);
+          let html = `
+                <div class="step">
+                    <strong>1. Vektor posisi dari \\( Q_2 \\) ke \\( Q_1 \\)</strong><br>
+                    \\( ${vecR_general} \\)<br>
+                    \\( ${vecR_subst} \\)<br>
+                    \\( ${vecR_simple} \\)
+                </div>
+                <div class="step">
+                    <strong>2. Besar jarak \\( r \\)</strong><br>
+                    \\( r = |\\vec{R}_{21}| = \\sqrt{(${Rx_fmt})^2 + (${Ry_fmt})^2 + (${Rz_fmt})^2} \\)<br>
+                    \\( r = \\sqrt{${Rx2} + ${Ry2} + ${Rz2}} = ${r_fmt} \\ \\text{m} \\)
+                </div>
+                <div class="step">
+                    <strong>3. Gaya Coulomb (skalar dan arah)</strong><br>
+                    \\( Q_1 = ${Q1u}\\ \\mu\\text{C} = ${Q1c_str}\\ \\text{C} \\)  \\( Q_2 = ${Q2u}\\ \\mu\\text{C} = ${Q2c_str}\\ \\text{C} \\)<br>
+                    \\( k = ${K_str} \\ \\text{N·m}^2/\\text{C}^2 \\)<br>
+                    \\( F_{\\text{skalar}} = k \\frac{Q_1 Q_2}{r^2} = ${K_str} \\times \\frac{(${Q1c_str})(${Q2c_str})}{(${r_fmt})^2} \\)<br>
+                    \\( F_{\\text{skalar}} = ${Fs_fmt} \\ \\text{N} \\)<br>
+                    <span style="background:#eef3fa; padding:0.2rem 0.6rem; border-radius:1rem;">${interaksi}</span><br>
+                    Vektor satuan arah dari \\( Q_2 \\) ke \\( Q_1 \\):<br>
+                    \\( \\hat{r}_{21} = \\frac{\\vec{R}_{21}}{r} = ${unitDiv} = ${unitVec} \\)
+                </div>
+                <div class="step">
+                    <strong>4. Vektor Gaya pada \\( Q_1 \\) oleh \\( Q_2 \\)</strong><br>
+                    \\( \\vec{F}_1 = F_{\\text{skalar}} \\cdot \\hat{r}_{21} = (${Fs_fmt}) \\cdot ( ${unitVec} ) \\)<br>
+                    \\( \\vec{F}_1 = ${forceVec} \\ \\text{N} \\)
+                </div>
+                <div class="final-result">
+                    <strong>Magnitudo Gaya Total :</strong> \\( |\\vec{F}_1| = \\sqrt{ (${Fx_abs})^2 + (${Fy_abs})^2 + (${Fz_abs})^2 } = ${mag_fmt} \\ \\text{N} \\)<br>
+                    <strong>Arah :</strong> ${interaksi} <br>
+                    Vektor gaya : \\( \\vec{F}_1 = ${forceVec} \\ \\text{N} \\)
+                </div>
+            `;
+          document.getElementById("s4_calculationSteps").innerHTML = html;
+          if (window.MathJax) MathJax.typesetPromise();
+        }
+
+        document
+          .getElementById("s4_calcBtn")
+          .addEventListener("click", compute);
+        window.addEventListener("load", compute);
+      })();
+    </script>
+
+    <script>
+      // ===== SECTION 5 =====
+      function s5_formatDec(num) {
+        return Number.isInteger(num) ? num : num.toFixed(3);
+      }
+      function s5_formatSci(num) {
+        if (num === 0) return "0";
+        const str = num.toExponential(3);
+        const parts = str.split("e");
+        const coeff = parts[0];
+        const exp = parseInt(parts[1], 10);
+        return `${coeff} \\times 10^{${exp}}`;
+      }
+
+      function s5_drawChargeSystem() {
+        const canvas = document.getElementById("s5_chargeCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const n1 = parseFloat(document.getElementById("s5_n1").value);
+        const n2 = parseFloat(document.getElementById("s5_n2").value);
+        const n3 = parseFloat(document.getElementById("s5_n3").value);
+        const n4 = parseFloat(document.getElementById("s5_n4").value);
+        const pad = 80;
+        const size = 290;
+        const radius = 20;
+        const Q1 = { x: pad, y: pad + size, coeff: n1, label: "q₁" };
+        const Q2 = { x: pad, y: pad, coeff: n2, label: "q₂" };
+        const Q3 = { x: pad + size, y: pad, coeff: n3, label: "q₃" };
+        const Q4 = { x: pad + size, y: pad + size, coeff: n4, label: "q₄" };
+        const charges = [Q1, Q2, Q3, Q4];
+        function chargeColor(coeff) {
+          return coeff >= 0 ? "#4a90d9" : "#e07b5a";
+        }
+        ctx.beginPath();
+        ctx.setLineDash([8, 6]);
+        ctx.strokeStyle = "#999";
+        ctx.lineWidth = 1.5;
+        ctx.rect(pad, pad, size, size);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.font = 'italic 18px "Times New Roman", serif';
+        ctx.fillStyle = "#333";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("d", pad + size / 2, pad - 20);
+        ctx.fillText("d", pad + size / 2, pad + size + 20);
+        ctx.fillText("d", pad - 25, pad + size / 2);
+        ctx.fillText("d", pad + size + 25, pad + size / 2);
+        charges.forEach((q) => {
+          ctx.beginPath();
+          ctx.arc(q.x, q.y, radius, 0, 2 * Math.PI);
+          ctx.fillStyle = chargeColor(q.coeff);
+          ctx.fill();
+          ctx.strokeStyle = "#333";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.font = 'bold 16px "Times New Roman", serif';
+          ctx.fillStyle = "#fff";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          let coeffText = "";
+          if (q.coeff === 1) coeffText = "+q";
+          else if (q.coeff === -1) coeffText = "-q";
+          else if (q.coeff > 0) coeffText = "+" + q.coeff + "q";
+          else coeffText = q.coeff + "q";
+          ctx.fillText(coeffText, q.x, q.y);
+          ctx.font = '14px "Times New Roman", serif';
+          ctx.fillStyle = "#000";
+          ctx.fillText(q.label, q.x, q.y - radius - 14);
+        });
+      }
+
+      function s5_calculate() {
+        const n1 = parseFloat(document.getElementById("s5_n1").value);
+        const n2 = parseFloat(document.getElementById("s5_n2").value);
+        const n3 = parseFloat(document.getElementById("s5_n3").value);
+        const n4 = parseFloat(document.getElementById("s5_n4").value);
+        const d = 0.1;
+        const q = 1e-6;
+        const k = 8.99e9;
+        const f21_mag = Math.abs(n1 * n2);
+        const f23_mag = Math.abs(n2 * n3);
+        const f24_mag = Math.abs(n2 * n4) / 2;
+        const f21_y = n1 * n2;
+        const f23_x = -(n2 * n3);
+        const f24_x = -(n2 * n4) / (2 * Math.sqrt(2));
+        const f24_y = (n2 * n4) / (2 * Math.sqrt(2));
+        const sum_x = f23_x + f24_x;
+        const sum_y = f21_y + f24_y;
+        const net_mag_sym = Math.sqrt(sum_x * sum_x + sum_y * sum_y);
+        const F0 = (k * Math.pow(q, 2)) / Math.pow(d, 2);
+        const net_num = net_mag_sym * F0;
+        let out = "";
+        out += "<div class='step'>";
+        out +=
+          "<div class='formula'>$$ \\vec{F}_{\\text{net}} = \\vec{F}_{21} + \\vec{F}_{23} + \\vec{F}_{24} $$</div>";
+        out += "<p><b>1. Besar Gaya Masing-masing Interaksi:</b></p>";
+        out += `$$ F_{21} = \\frac{k \\cdot |q_1| \\cdot |q_2|}{d^2} = ${s5_formatDec(f21_mag)} \\frac{kq^2}{d^2} $$`;
+        out += `$$ F_{23} = \\frac{k \\cdot |q_2| \\cdot |q_3|}{d^2} = ${s5_formatDec(f23_mag)} \\frac{kq^2}{d^2} $$`;
+        out += `$$ F_{24} = \\frac{k \\cdot |q_2| \\cdot |q_4|}{(\\sqrt{2}d)^2} = ${s5_formatDec(f24_mag)} \\frac{kq^2}{d^2} $$`;
+        out += "</div>";
+        out += "<div class='step'>";
+        out += "<p><b>2. Komponen Vektor (i = sumbu x, j = sumbu y):</b></p>";
+        out += `$$ \\vec{F}_{21} = ${s5_formatDec(f21_y)} \\frac{kq^2}{d^2} \\,\\mathbf{j} $$`;
+        out += `$$ \\vec{F}_{23} = ${s5_formatDec(f23_x)} \\frac{kq^2}{d^2} \\,\\mathbf{i} $$`;
+        out += `$$ \\vec{F}_{24} = \\left( ${s5_formatDec(f24_x)}\\,\\mathbf{i} + ${s5_formatDec(f24_y)}\\,\\mathbf{j} \\right) \\frac{kq^2}{d^2} $$`;
+        out += "</div>";
+        out += "<div class='step'>";
+        out += "<p><b>3. Resultan Gaya Netto:</b></p>";
+        out += `$$ \\Sigma F_x = ${s5_formatDec(f23_x)} + (${s5_formatDec(f24_x)}) = ${s5_formatDec(sum_x)} \\frac{kq^2}{d^2} $$`;
+        out += `$$ \\Sigma F_y = ${s5_formatDec(f21_y)} + (${s5_formatDec(f24_y)}) = ${s5_formatDec(sum_y)} \\frac{kq^2}{d^2} $$`;
+        out += `$$ |\\vec{F}_{\\text{net}}| = \\sqrt{(\\Sigma F_x)^2 + (\\Sigma F_y)^2} = ${s5_formatDec(net_mag_sym)} \\frac{kq^2}{d^2} $$`;
+        out += "</div>";
+        out += "<div class='final-result'>";
+        out += "<p style='margin:0 0 10px 0;'>Nilai Numerik Gaya Netto:</p>";
+        out += `$$ F_{\\text{net}} = ${s5_formatDec(net_mag_sym)} \\times \\frac{kq^2}{d2} $$`;
+        out += "</div>";
+        document.getElementById("s5_solution-output").innerHTML = out;
+        if (window.MathJax)
+          MathJax.typesetPromise([
+            document.getElementById("s5_solution-output"),
+          ]).catch((err) => console.error(err));
+        s5_drawChargeSystem();
+      }
+
+      window.addEventListener("load", function () {
+        s5_calculate();
+      });
+    </script>
+  </body>
+</html>
