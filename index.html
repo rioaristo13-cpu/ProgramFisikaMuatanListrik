@@ -1618,8 +1618,11 @@
                             <div class="equation">\\[ \\sqrt{${abs1}} (d-x) = \\sqrt{${abs2}} \\, x \\]</div>
                             <div class="equation">\\[ ${sqrt1.toFixed(2)} (${d} - x) = ${sqrt2.toFixed(2)} x \\]</div>
                             <div class="equation">\\[ ${sqrt1.toFixed(2)} d = x \\left( ${sqrt1.toFixed(2)} + ${sqrt2.toFixed(2)} \\right) \\]</div>
-                            <div class="equation">\\[ x = d \\cdot \\frac{\\sqrt{|Q_1|}}{\\sqrt{|Q_1|}+\\sqrt{|Q_2|}} = ${d} \\cdot \\frac{${sqrt1.toFixed(2)}}{${(sqrt1 + sqrt2).toFixed(2)}} = ${X.toFixed(2)} \\ \\text{cm} \\]</div>
-                            <div class="equation">\\[ \\boxed{\\text{Jarak dari Q₁ = } ${X.toFixed(2)} \\text{ cm, dari Q₂ = } ${(d - X).toFixed(2)} \\text{ cm}} \\]</div>
+                            <div class="equation">\\[ x = d \\cdot \\frac{\\sqrt{|Q_1|}}{\\sqrt{|Q_1|}+\\sqrt{|Q_2|}} = ${d} 
+                              \\cdot \\frac{${sqrt1.toFixed(2)}}{${(sqrt1 + sqrt2).toFixed(2)}} = ${X.toFixed(2)} \\ 
+                              \\text{cm} \\]</div>
+                            <div class="equation">\\[ \\boxed{\\text{Jarak dari Q₁ = } ${X.toFixed(2)} 
+                              \\text{ cm, dari Q₂ = } ${(d - X).toFixed(2)} \\text{ cm}} \\]</div>
                         `;
               } else {
                 mainMsg = "Tidak ditemukan titik nol berhingga";
@@ -1654,7 +1657,8 @@
                                 <div class="equation">\\[ \\sqrt{${abs1}} (x+d) = \\sqrt{${abs2}} \\, x \\]</div>
                                 <div class="equation">\\[ ${sqrt1.toFixed(2)} (x+${d}) = ${sqrt2.toFixed(2)} x \\]</div>
                                 <div class="equation">\\[ ${(sqrt1 * d).toFixed(2)} = (${sqrt2.toFixed(2)} - ${sqrt1.toFixed(2)}) x \\]</div>
-                                <div class="equation">\\[ x = \\frac{${(sqrt1 * d).toFixed(2)}}{${(sqrt2 - sqrt1).toFixed(2)}} = ${X.toFixed(2)} \\ \\text{cm di kiri Q₁} \\]</div>
+                                <div class="equation">\\[ x = \\frac{${(sqrt1 * d).toFixed(2)}}{${(sqrt2 - sqrt1).toFixed(2)}} = ${X.toFixed(2)} \\ 
+                                  \\text{cm di kiri Q₁} \\]</div>
                             `;
                 } else {
                   mainMsg = "Tidak ditemukan titik nol berhingga";
@@ -1675,7 +1679,8 @@
                                 <div class="equation">\\[ \\frac{\\sqrt{|Q_2|}}{x} = \\frac{\\sqrt{|Q_1|}}{x+d} \\]</div>
                                 <div class="equation">\\[ \\sqrt{${abs2}} (x+${d}) = \\sqrt{${abs1}} x \\]</div>
                                 <div class="equation">\\[ ${(sqrt2 * d).toFixed(2)} = (${sqrt1.toFixed(2)} - ${sqrt2.toFixed(2)}) x \\]</div>
-                                <div class="equation">\\[ x = \\frac{${(sqrt2 * d).toFixed(2)}}{${(sqrt1 - sqrt2).toFixed(2)}} = ${X.toFixed(2)} \\ \\text{cm di kanan Q₂} \\]</div>
+                                <div class="equation">\\[ x = \\frac{${(sqrt2 * d).toFixed(2)}}{${(sqrt1 - sqrt2).toFixed(2)}} = ${X.toFixed(2)} \\ 
+                                  \\text{cm di kanan Q₂} \\]</div>
                             `;
                 } else {
                   mainMsg = "Tidak ditemukan titik nol berhingga";
